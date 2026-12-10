@@ -1,1 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
 
+  Frase: <input id="frase" oninput="cripta()"><br>
+  Numero: <input id="num" type="number" value="3" oninput="cripta()"><br>
+  
+  <p>Criptata: <b id="out"></b></p>
+  <a id="link" href="decripta.html">Vai a decriptare</a>
+
+  <script>
+    const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    function cripta() {
+      let testo = document.getElementById("frase").value.toUpperCase();
+      let spostamento = Number(document.getElementById("num").value);
+      let risultato = "";
+
+      for (let lettera of testo) {
+        let posizione = alfabeto.indexOf(lettera);
+        
+        if (posizione === -1) {
+          risultato += lettera; 
+        } else {
+          let nuovaPos = (posizione + spostamento) % 26;
+          if (nuovaPos < 0) nuovaPos += 26;
+          risultato += alfabeto[nuovaPos];
+        }
+      }
+
+      document.getElementById("out").innerText = risultato;
+      document.getElementById("link").href = "decripta.html?f=" + risultato;
+    }
+  </script>
+
+</body>
+</html>
